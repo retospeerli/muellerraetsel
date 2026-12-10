@@ -10,7 +10,7 @@
 <div id="rules" class="overlay" hidden><div class="panel"><div class="eyebrow">KNOBELAUFTRAG 03</div><h1>Das Müller-Rätsel</h1><ol><li>13 gleiche Holzkisten wiegen je 1 bis 13 kg. Jedes Gewicht kommt genau einmal vor.</li><li>Ziehe eine Kiste auf die linke Waagschale. Verwende die Gewichte 1, 3 und 9 kg auf beiden Seiten, bis die Waage im Gleichgewicht ist.</li><li>Ziehe die Kiste auf den passenden Gewichtsplatz. Du darfst beliebig oft wiegen und umsortieren.</li><li>Wenn alle 13 Plätze belegt sind, wird deine Zuordnung geprüft. Du hast 10 Minuten Zeit.</li></ol><p class="small">Ziehe Kisten und Gewichte mit Maus oder Finger. Sobald eine Ablage grün leuchtet, kannst du loslassen; ein freier Platz wird automatisch gewählt. Ziehe freie Flächen, um die Kamera zu drehen.</p><button id="go">Los geht’s!</button></div></div>
 <div id="result" class="overlay" hidden><div class="panel"><div class="eyebrow">MISSION FEHLGESCHLAGEN</div><h1>Game Over</h1><p id="reason"></p><button id="restart">Neu starten</button></div></div><div id="successHint" hidden>Mission geschafft! Der Zugangscode steht hinter der geöffneten Tür.</div>
 <script id="logic">
-const ENTRY_CODE='764333', ACCESS_CODE='825416', LIMIT=600000;
+const ENTRY_CODE='118329', ACCESS_CODE='792329', LIMIT=600000;
 class Puzzle {
  constructor(random=Math.random){this.random=random;this.reset()}
  reset(){const old=this.masses;do{this.masses=Array.from({length:13},(_,i)=>i+1);for(let i=12;i>0;i--){let j=Math.floor(this.random()*(i+1));[this.masses[i],this.masses[j]]=[this.masses[j],this.masses[i]]}}while(old&&old.every((v,i)=>v===this.masses[i]));this.loc=Array.from({length:16},(_,i)=>i<13?'home'+i:'weight'+(i-13));this.phase='ready';this.deadline=0;this.result=null}
